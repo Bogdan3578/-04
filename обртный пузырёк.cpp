@@ -1,0 +1,36 @@
+﻿
+#include <iostream>
+#include <windows.h>
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    const int size = 10;
+    int chislo[]{ 10, 3, 4, 1, 8, 9, 7, 2, 6, 5 };
+    std::cout << "Массив до сортировки: \n";
+    for (int i = 0; i < size; ++i)
+    {
+        std::cout << chislo[i] << " ";
+    }
+    std::cout << std::endl;
+    bool swapped;
+    do
+    {
+        swapped = false;
+        for (int i = size - 1; i > 0; --i)
+        {
+            if (chislo[i - 1] > chislo[i]) {
+                int max{ chislo[i - 1] };
+                chislo[i - 1] = chislo[i];
+                chislo[i] = max;
+                swapped = true;
+            }
+        }
+    } while (swapped);
+    std::cout << "Массив после сортировки: ";
+    for (int i = 0; i < size; ++i) {
+        std::cout << chislo[i] << " ";
+    }
+    std::cout << std::endl;
+    return 0;
+}
